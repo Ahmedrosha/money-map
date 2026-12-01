@@ -22,15 +22,8 @@ var plat = /android/i.test(ua) ? "android" : (/iphone|ipad|ipod/i.test(ua) ? "ip
 function go() {
   if (go.done) return;
   go.done = true;
-  if (plat === "android") { openPlay(); }
+  if (plat === "android") { location.replace(PLAY); }
   else if (plat === "iphone" && APPSTORE) { location.replace(APPSTORE); }
-}
-// Android: open the Play app itself (inside Instagram/Facebook too); if the
-// page is still showing a moment later, fall back to the Play web link.
-function openPlay() {
-  var path = PLAY.replace("https://play.google.com/store/apps/", "");
-  location.href = "intent://" + path + "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" + encodeURIComponent(PLAY) + ";end";
-  setTimeout(function () { if (!document.hidden) location.replace(PLAY); }, 1200);
 }
 if (camp) {
   PLAY += "&referrer=" + encodeURIComponent("utm_source=" + src + "&utm_campaign=" + camp);
