@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a household on Money Map</title>
+<meta name="description" content="You were invited to share a household's expenses on Money Map.">
+<meta property="og:title" content="Join our household on Money Map">
+<meta property="og:description" content="Share the household's expenses and budget. Locked on your phones; nobody else can read them.">
+<meta property="og:image" content="https://moneymapeg.app/icon.png">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon.png">
+<!-- The invite is the part of the link after "#". A browser never sends that
+     part to a web server, so this site does not receive it. This page only
+     hands it to the app on the same phone. It loads nothing from elsewhere. -->
+<style>body{margin:0;font:16px/1.6 -apple-system,system-ui,"Segoe UI",Roboto,"IBM Plex Sans Arabic",Tahoma,sans-serif;background:#fff;color:#1d2427;text-align:center}
+@media(prefers-color-scheme:dark){body{background:#0e1315;color:#e8eeec}}
+main{max-width:480px;margin:0 auto;padding:48px 16px}img{width:88px;height:88px;border-radius:20px}a{color:#00796b}
+.btn{display:block;background:#00796b;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 18px;margin:10px 0;border:0;width:100%;font-size:16px;cursor:pointer;box-sizing:border-box}
+.alt{background:transparent;color:#00796b;border:1.5px solid #00796b}small{color:#5a6b66}</style>
+</head><body><main>
+<img src="icon.png" alt="">
+<div id="en">
+<h1>Join the household</h1>
+<p>You were invited to share a household's expenses on Money Map. The invite works once, for 24 hours.</p>
+<a class="btn" data-open href="#">Open in Money Map</a>
+<button class="btn alt" data-copy>Copy the invite link</button>
+<p><small>If the app does not open: open Money Map, go to Settings &gt; Household &gt; Join with an Invite, and paste the link.</small></p>
+<p><small>Don't have the app yet? Install it, then come back to this page.</small></p>
+<a class="btn alt" data-store href="https://apps.apple.com/app/id6817193952">Get Money Map</a>
+<p data-bad hidden><small>This link has no invite in it. Ask for a new one.</small></p>
+</div>
+<div id="ar" dir="rtl" lang="ar" hidden>
+<h1>انضم للبيت</h1>
+<p>اتبعتلك دعوة تشارك مصاريف البيت على Money Map. الدعوة بتشتغل مرة واحدة ولمدة 24 ساعة.</p>
+<a class="btn" data-open href="#">افتح في Money Map</a>
+<button class="btn alt" data-copy>انسخ لينك الدعوة</button>
+<p><small>لو التطبيق ما فتحش: افتح Money Map وروح الإعدادات &gt; البيت &gt; انضم بدعوة، والصق اللينك.</small></p>
+<p><small>لسه ما نزّلتش التطبيق؟ نزّله وارجع للصفحة دي.</small></p>
+<a class="btn alt" data-store href="https://apps.apple.com/app/id6817193952">حمّل Money Map</a>
+<p data-bad hidden><small>اللينك ده مفيهوش دعوة. اطلب واحدة جديدة.</small></p>
+</div>
+<script>
+if (/^ar/i.test(navigator.language || "")) { document.getElementById("en").hidden = true; document.getElementById("ar").hidden = false; document.documentElement.lang = "ar"; }
+var PLAY = "https://play.google.com/store/apps/details?id=com.rashad.moneytracker";
+var invite = (location.hash || "").replace(/^#/, "");
+// Only what an invite is made of: three values of letters, digits, - and _.
+var ok = /^h=[A-Za-z0-9_-]{16,128}&k=[A-Za-z0-9_-]{16,128}&t=[A-Za-z0-9_-]{16,128}$/.test(invite);
+var app = "ewtracker://house?" + invite;
+if (/android/i.test(navigator.userAgent || "")) document.querySelectorAll("[data-store]").forEach(function (a) { a.href = PLAY; });
+document.querySelectorAll("[data-open]").forEach(function (a) {
+  if (ok) a.href = app; else a.hidden = true;
+});
+document.querySelectorAll("[data-copy]").forEach(function (b) {
+  if (!ok) { b.hidden = true; return; }
+  b.addEventListener("click", function () {
+    var done = function () { b.textContent = b.closest("#ar") ? "اتنسخ" : "Copied"; };
+    if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, function () {});
+  });
+});
+if (!ok) document.querySelectorAll("[data-bad]").forEach(function (p) { p.hidden = false; });
+// Try the app straight away; the button is there if the browser holds it back.
+if (ok) setTimeout(function () { location.href = app; }, 300);
+</script>
+</main></body></html>
